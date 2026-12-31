@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μαγειρεύω Δευτέρα</title>
+<meta name="claude:search" content="Εφαρμογή για meal prep: μαγείρεμα μία φορά την εβδομάδα, έτοιμα γεύματα με κρέας στην κατάψυξη. Διαλέγεις φαγητά για κάθε μέρα από λίστα με αυτόματη συμπλήρωση, βγαίνει μόνη της η λίστα για ψώνια και μετράει τις μερίδες στην κατάψυξη. Freezer meals, meal planner, shopping list.">
+<meta name="theme-color" content="#cfe6d8"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-title" content="Δευτέρα">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:Didot2;src:url(didot-gr.woff2);unicode-range:U+370-3FF}@font-face{font-family:Didot2;src:url(didot-la.woff2);unicode-range:U+0-FF,U+2013-2026}
+@font-face{font-family:Comm;font-weight:100 900;src:url(comm-gr.woff2);unicode-range:U+370-3FF}@font-face{font-family:Comm;font-weight:100 900;src:url(comm-la.woff2);unicode-range:U+0-FF,U+2013-2026}
+:root{--ink:#26352c;--soft:#48594e;--mint:#cfe6d8;--leaf:#a6c4a2;--rose:#f4cfca;--deep:#2f5a43;--w:#fbfdfb}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--mint);color:var(--ink);font:16px/1.5 Comm,"Segoe UI",Arial,sans-serif;overflow-x:clip;min-height:100vh;padding-bottom:84px}
+h1,h2,h3{font-family:Didot2,Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}h1{font-size:clamp(34px,6vw,54px)}h2{font-size:28px}h3{font-size:22px}p{margin:0}
+.bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:linear-gradient(150deg,#dceee3,#bfdccb 55%,#d5eadd)}
+main{max-width:1060px;margin:auto;padding:24px 16px}
+button,select,input,textarea{font:600 16px Comm,Arial,sans-serif;color:var(--ink);min-height:46px;border:1px solid #7d9c86;border-radius:9px;background:var(--w);padding:8px 14px;width:auto}
+input,textarea{font-weight:400;width:100%}button{cursor:pointer}.pri,[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+nav{position:fixed;z-index:5;inset:auto 0 0 0;background:var(--w);display:flex;justify-content:center;border-top:1px solid #b9d0c0;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;max-width:170px;text-align:center;padding:19px 2px;font-size:14px;font-weight:600;color:var(--soft);text-decoration:none}nav a[aria-current]{background:var(--deep);color:#fff}
+.hd{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:end;margin-bottom:20px}.hd p{font-size:17px;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--w);border-radius:12px;padding:18px}.card+.card{margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.grid .card{margin:0}
+.box{display:flex;flex-direction:column;gap:12px}.box .n{font-size:44px;line-height:1;font-family:Didot2,Georgia,serif}.box .row{margin-top:auto}.box .pri{flex:1}
+.sm{font-size:15px;color:var(--soft)}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#cal .wd{text-align:center;font-weight:700}
+#cal button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:108px;padding:8px;border:0;font-weight:400;font-size:14px;line-height:1.3;hyphens:auto;background:#fbfdfbe8}
+#cal .g{background:var(--leaf)}#cal .r{background:var(--rose)}#cal .now{box-shadow:0 0 0 3px var(--deep)}#cal b{font-size:17px}#cal i{display:none;font-style:normal;font-size:14px}#cal small{font-size:13px;font-weight:700;color:#234a35;margin-top:auto}
+.key span::before{content:"";display:inline-block;width:16px;height:16px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:-2px}.key{gap:8px 20px;margin-top:14px;font-size:15px}
+@media screen and (max-width:680px){#cal{grid-template-columns:1fr}#cal .wd,#cal .pad{display:none}#cal button{min-height:52px;display:grid;grid-template-columns:64px 1fr auto;gap:8px;align-items:center;font-size:16px}#cal i{display:inline}#cal small{margin:0}#cal .s{margin-top:12px}nav a{font-size:13px}}
+.li{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid #dde8e0;cursor:pointer;break-inside:avoid}.li input{width:23px;height:23px;min-height:0;accent-color:var(--deep);flex:none}.li span{flex:1}.li em{font-style:normal;font-weight:600;white-space:nowrap}.li:has(:checked){text-decoration:line-through;color:#5f7065}
+#list h4{margin:18px 0 0;color:var(--deep);break-after:avoid}@media(min-width:800px){#list{columns:2;column-gap:40px}}
+ol.time{list-style:none;padding:0;margin:8px 0 0}ol.time li{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:10px 0;border-top:1px solid #cddbd1}ol.time b{color:var(--deep)}
+.card ul,.card ol:not(.time),dialog ol{padding-left:20px;margin:10px 0}.card label,dialog label{display:block;font-weight:600;margin-top:12px}.card label.li{display:flex;margin:0;font-weight:400}label>select,label>textarea,label>input{margin-top:4px;width:100%;display:block}
+dialog{border:0;border-radius:14px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:88vh;overflow:auto;color:var(--ink);background:var(--w)}dialog::backdrop{background:#1b3326a6}
+#toast{position:fixed;z-index:6;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}
+details summary{cursor:pointer;font-weight:600;padding:10px 0}
+@media print{nav,.np,#toast,.bg{display:none!important}body{background:#fff;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}#cal button{min-height:92px;border:1px solid #b9d0c0}main{padding:0}@page{margin:10mm}}
+.dy{display:grid;grid-template-columns:190px 1fr;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid #cddbd1}.dy:first-of-type{margin-top:12px}.dy label{margin:0!important;font-weight:400!important}.dy p{grid-column:2}.dy p:empty{display:none}.hol label b{background:var(--rose);padding:2px 7px;border-radius:5px}
+.cb{position:relative}.cb input{padding-right:50px;font-weight:600}.cb input::placeholder{font-weight:400;color:#5f7065}.tg{position:absolute;right:0;top:0;border:0;background:none;width:46px;padding:0}
+#lb{position:absolute;z-index:4;left:0;right:0;top:calc(100% + 4px);max-height:300px;overflow:auto;background:var(--w);border:1px solid #7d9c86;border-radius:9px;box-shadow:0 10px 26px #1b332640}#lb h4{margin:0;padding:10px 14px 4px;font-size:14px;color:var(--deep)}#lb [role=option]{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;cursor:pointer}#lb [role=option]:hover,#lb [aria-selected]{background:var(--mint)}#lb em{font-style:normal;font-weight:700}
+.lnk{border:0;background:none;padding:4px 0;min-height:32px;font-size:15px;color:var(--deep);text-decoration:underline}.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 14px;border-radius:9px;background:var(--deep);color:#fff;font-weight:600;text-decoration:none}a{color:var(--deep)}
+@media(max-width:560px){.dy{grid-template-columns:1fr}.dy p{grid-column:1}}
+</style></head><body>
+<svg class="bg" preserveAspectRatio="none" viewBox="0 0 1000 800" aria-hidden="true"><g fill="none" stroke="#fff"><path d="M-20 210C180 120 260 190 420 90S760 60 1020-30" stroke-width="26" opacity=".35"/><path d="M-20 235C190 150 270 205 440 105S780 80 1020 0" stroke-width="3" opacity=".8"/><path d="M-20 640C220 560 380 700 600 600S880 520 1020 560" stroke-width="30" opacity=".3"/><path d="M-20 660C230 585 390 715 610 612S880 540 1020 575" stroke-width="2.5" opacity=".8"/></g><g fill="none" stroke="#8fb39d" stroke-width="1.5" opacity=".6"><path d="M-20 225C185 135 265 200 430 98S770 70 1020-15"/><path d="M-20 652C225 572 385 708 605 606S880 530 1020 568"/></g></svg>
+<main id="app"></main>
+<nav aria-label="Ενότητες"><a href="#menu">Μενού</a><a href="#shop">Ψώνια</a><a href="#cook">Μαγείρεμα</a><a href="#freezer">Κατάψυξη</a><a href="#recipes">Συνταγές</a></nav>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden><span id="tt"></span><button id="tu">Αναίρεση</button></div>
+<script src="data.js"></script><script src="app.js"></script></body></html>
